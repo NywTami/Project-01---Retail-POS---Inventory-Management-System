@@ -88,7 +88,20 @@ void searchProduct(Product list[], int jumlah, const int MAX_PRODUCTS) {
         cout << "Product with ID " << searchId << " not found.\n";
     }
 }
+void CheckStock(Product list[], int jumlah) {
+    cout << "\n===== Status Stock =====\n";
+    for (int i = 0; i < jumlah; i++) {
+        cout << list[i].name << " | ";
+        cout << "stock: " << list[i].stock << endl;
 
+        if (list[i].stock < 5) {
+            cout << "Stock is low. Please restock.\n";
+        } else {
+            cout << "Stock is sufficient.\n";
+        }
+        cout << endl;
+    }
+}
 int main(){
     const int MAX_PRODUCTS = 100;
     Product listProduct[MAX_PRODUCTS];
